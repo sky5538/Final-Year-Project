@@ -1,0 +1,123 @@
+{
+  "uuid": "4bd26afc-e15f-4af1-964d-150b42dcf472",
+  "lastMigration": 33,
+  "name": "Lazada",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "ad5673eb-5533-42fa-b95e-eb51e08ccfa9",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "api/orders",
+      "responses": [
+        {
+          "uuid": "a8816b6c-bfe7-4dfa-9014-fadf06418167",
+          "body": "{\n  \"success\":true,\n  \"message\": \"order revceived\",\n  \"order_id\": \"MOCK_002\"\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "85fe73d8-18cd-4d6f-95d3-be3b9f2e3ac2",
+              "latency": 0
+            }
+          ]
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "ad5673eb-5533-42fa-b95e-eb51e08ccfa9"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "http://localhost"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": " POST, OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": [
+    {
+      "uuid": "85fe73d8-18cd-4d6f-95d3-be3b9f2e3ac2",
+      "id": "x7ry",
+      "uri": "http://localhost/bookhub-os/api/v1/orders.php",
+      "name": "callback",
+      "documentation": "",
+      "method": "post",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "X-API-Key",
+          "value": "lazada_sec_key_38bc912"
+        }
+      ],
+      "bodyType": "INLINE",
+      "body": "{{{stringify (bodyRaw)}}}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    }
+  ]
+}

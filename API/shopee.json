@@ -1,0 +1,127 @@
+{
+  "uuid": "d95a02e9-a532-4a22-87b0-99af1a9fcfcb",
+  "lastMigration": 33,
+  "name": "Shopee",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "13fab077-6d9b-430f-8ece-bfc2ced5dead",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "api/orders",
+      "responses": [
+        {
+          "uuid": "ec3ac939-7efb-438e-9b49-0d9b4919a79c",
+          "body": "{\r\n  \"success\": true,\r\n  \"message\": \"Order received by Mockoon\",\r\n  \"order_id\": \"MOCK-001\"\r\n}",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": [
+            {
+              "uuid": "4e94566f-d245-41db-99fe-d34c45708959",
+              "latency": 3
+            }
+          ]
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "13fab077-6d9b-430f-8ece-bfc2ced5dead"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "http://localhost"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": " POST, OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": [
+    {
+      "uuid": "4e94566f-d245-41db-99fe-d34c45708959",
+      "id": "1nf4",
+      "uri": "http://localhost/bookhub-os/api/v1/orders.php",
+      "name": "Callback",
+      "documentation": "",
+      "method": "post",
+      "headers": [
+        {
+          "key": "X-Shopee_Signature",
+          "value": "test-signature-12345"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "X-API-Key",
+          "value": "shopee_live_key_9f2a874"
+        }
+      ],
+      "bodyType": "INLINE",
+      "body": "{{{stringify (bodyRaw)}}}",
+      "databucketID": "",
+      "filePath": "",
+      "sendFileAsBody": true
+    }
+  ]
+}
