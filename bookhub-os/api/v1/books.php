@@ -6,6 +6,7 @@ start_app_session();
 require_once __DIR__ . '/../../config/db.php';
 require_admin();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit('Method not allowed.');
 }
