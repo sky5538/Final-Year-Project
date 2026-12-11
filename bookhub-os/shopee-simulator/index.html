@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookHub | Online Bookstore</title>
+<style>
+:root{--orange:#ee4d2d;--orange-dark:#d94325;--ink:#252525;--muted:#777;--line:#eee;--bg:#f5f5f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top-strip{background:#fdf0ec;color:#b83c24;font-size:12px;padding:8px max(18px,calc((100% - 1200px)/2));display:flex;justify-content:space-between}
+header{background:linear-gradient(110deg,#f4512b,#ee4d2d);color:white;padding:18px 20px 22px}
+.header-inner{max-width:1200px;margin:auto}
+.header-main{display:grid;grid-template-columns:190px 1fr 90px;gap:28px;align-items:center}
+.brand{white-space:nowrap}.brand-logo{display:block;width:170px;height:auto;padding:4px;background:#fff;border-radius:4px}.brand small{display:block;font-size:9px;letter-spacing:2px;font-weight:500;margin-top:4px;margin-left:4px}
+.search{display:flex;background:white;border-radius:3px;padding:3px;box-shadow:0 2px 5px #a8322033}
+.search input{border:0;outline:0;flex:1;padding:11px 13px;min-width:0}.search button{border:0;background:var(--orange);color:white;padding:0 25px;border-radius:2px;font-weight:700}
+.cart-head{background:transparent;border:0;color:white;font-size:27px;position:relative}.cart-count{position:absolute;top:-5px;right:-7px;background:white;color:var(--orange);border-radius:20px;font-size:11px;padding:3px 6px;font-weight:700}
+.header-links{display:flex;gap:18px;margin:12px 0 0 218px;font-size:12px;opacity:.95}
+main{max-width:1200px;margin:22px auto;padding:0 16px}
+.hero{background:#fff;display:grid;grid-template-columns:1.5fr 1fr;min-height:190px;margin-bottom:22px;overflow:hidden}
+.hero-copy{padding:32px 38px}.eyebrow{color:var(--orange);font-weight:700;font-size:12px;letter-spacing:1.5px}
+.hero h1{font-size:34px;margin:10px 0 8px;letter-spacing:-1px}.hero p{margin:0;color:#777;line-height:1.6;font-size:14px}
+.hero-art{background:linear-gradient(135deg,#ffe4d9,#ffb49e);display:flex;align-items:center;justify-content:center;font-size:74px}
+.benefits{display:flex;gap:24px;flex-wrap:wrap;background:#fff;padding:14px 20px;margin-bottom:22px;color:#555;font-size:13px}
+.benefits span:before{content:"✓";color:var(--orange);font-weight:900;margin-right:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:17px 20px;border-bottom:1px solid var(--orange);margin-bottom:12px}
+.section-head h2{font-size:17px;color:var(--orange);font-weight:600;margin:0;text-transform:uppercase}
+.controls{display:flex;gap:9px;align-items:center}.controls select{border:1px solid #ddd;background:#fff;padding:8px 10px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.product{background:#fff;min-width:0;position:relative;border:1px solid transparent;transition:.15s;display:flex;flex-direction:column}
+.product:hover{border-color:var(--orange);box-shadow:0 3px 12px #00000012;transform:translateY(-2px)}
+.photo{height:190px;background:#f8f5f2;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.photo img{width:100%;height:100%;object-fit:contain}.no-photo{font-size:58px}
+.product-info{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1}
+.product-title{font-size:13px;line-height:1.45;height:38px;overflow:hidden;margin-bottom:5px}
+.author{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{font-size:11px;color:#888;line-height:1.4;height:30px;overflow:hidden;margin-top:6px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:4px}
+.price{color:var(--orange);font-size:17px;font-weight:700}.stock{font-size:10px;color:#999}
+.add{width:100%;border:1px solid var(--orange);background:#fff;color:var(--orange);padding:8px;margin-top:10px;font-size:12px}
+.add:hover{background:var(--orange);color:white}
+.loading,.empty{grid-column:1/-1;background:#fff;text-align:center;padding:45px;color:#888}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:5}.overlay.show{display:block}
+.drawer{position:fixed;right:-440px;top:0;height:100vh;width:min(440px,100%);background:white;z-index:6;transition:.25s;display:flex;flex-direction:column;box-shadow:-5px 0 20px #0002}
+.drawer.open{right:0}.drawer-head{padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-weight:700}
+.drawer-head button{border:0;background:none;font-size:24px}.cart-items{padding:14px 18px;overflow:auto;flex:1}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-line strong{font-size:13px}.cart-line small{display:block;color:#999;margin-top:4px}
+.qty{display:flex;align-items:center;gap:9px}.qty button{width:25px;height:25px;border:1px solid #ddd;background:#fff}
+.drawer-foot{padding:18px;border-top:1px solid #eee}.total-line{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.checkout-btn{width:100%;border:0;background:var(--orange);color:white;padding:13px;font-weight:700}
+.modal{display:none;position:fixed;z-index:8;inset:0;background:#0008;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}
+.modal-card{background:white;width:min(540px,100%);max-height:90vh;overflow:auto;padding:22px;border-radius:5px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{margin:0}.modal-head button{border:0;background:none;font-size:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#666}.field input,.field textarea{border:1px solid #ddd;padding:11px;border-radius:3px;width:100%}.field textarea{min-height:75px}
+.modal-total{display:flex;justify-content:space-between;margin:18px 0;font-weight:700}.place-order{width:100%;background:var(--orange);color:white;border:0;padding:13px;font-weight:700}
+.message-overlay{display:none;position:fixed;inset:0;z-index:20;background:#0007;align-items:center;justify-content:center;padding:16px}.message-overlay.show{display:flex}.message-dialog{width:min(420px,100%);background:#fff;border-radius:10px;padding:28px;text-align:center;box-shadow:0 16px 50px #0003;animation:message-in .18s ease-out}.message-icon{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#eaf8ef;color:#23934f;font-size:28px;font-weight:700}.message-dialog.error .message-icon{background:#fff0ed;color:#d94325}.message-dialog h3{margin:0 0 8px;color:#252525;font-size:20px}.message-dialog p{margin:0 0 22px;color:#666;font-size:14px;line-height:1.55}.message-dialog button{min-width:120px;border:0;border-radius:4px;background:var(--orange);color:#fff;padding:11px 20px;font-weight:700}.message-dialog button:hover{background:var(--orange-dark)}@keyframes message-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.status{white-space:pre-wrap;font-size:12px;line-height:1.5;margin-top:12px;padding:12px;background:#f6f6f6;display:none}.status.show{display:block}.status.error{background:#fff0ed;color:#9b3022}
+footer{text-align:center;color:#999;font-size:11px;padding:35px 10px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.header-main{grid-template-columns:150px 1fr 55px;gap:14px}.header-links{margin-left:164px}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:165px}.header-main{grid-template-columns:1fr auto;gap:12px}.brand-logo{width:145px}.brand{font-size:22px}.search{grid-column:1/-1;grid-row:2}.cart-head{grid-column:2;grid-row:1}.header-links{display:none}.hero{grid-template-columns:1fr}.hero-art{display:none}.hero-copy{padding:25px}.hero h1{font-size:28px}.section-head{align-items:flex-start;gap:10px;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="top-strip"><span>BookHub | Your online bookstore</span><span>Local FYP simulator · Test mode</span></div>
+<header>
+ <div class="header-inner">
+  <div class="header-main">
+   <div class="brand"><img class="brand-logo" src="assets/shopee-logo.png" alt="Shopee"><small>BOOKHUB STORE</small></div>
+   <form class="search" id="search-form"><input id="search-input" placeholder="Search by book title, author or keyword..."><button>Search</button></form>
+   <button class="cart-head" id="open-cart" aria-label="Open cart">🛒<span class="cart-count" id="cart-count">0</span></button>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">DISCOVER YOUR NEXT READ</div><h1>Every book has a story.</h1><p>Explore the BookHub collection. Product names, authors, prices and stock are loaded live from your MySQL database.</p></div>
+  <div class="hero-art">📖✨</div>
+ </section>
+ 
+ <div class="section-head"><h2>All Books</h2><div class="controls"><span id="result-count" style="font-size:12px;color:#888">Loading...</span><select id="sort"><option value="latest">Latest</option><option value="price_low">Price: Low to High</option><option value="price_high">Price: High to Low</option><option value="title">Book Title</option></select></div></div>
+ <section class="grid" id="products"><div class="loading">Loading books from database...</div></section>
+</main>
+<footer>BookHub OS · Shopee-style storefront simulation · No real payment is collected</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-head"><span>My Shopping Cart</span><button id="close-cart">×</button></div>
+ <div class="cart-items" id="cart-items"><div class="empty">Your cart is empty.</div></div>
+ <div class="drawer-foot"><div class="total-line"><span>Total</span><span id="cart-total">RM 0.00</span></div><button class="checkout-btn" id="go-checkout">Proceed to Checkout</button></div>
+</aside>
+
+<div class="modal" id="checkout-modal">
+ <div class="modal-card">
+  <div class="modal-head"><h3>Checkout</h3><button id="close-checkout">×</button></div>
+  <div class="form-grid">
+   <div class="field"><label>Full name *</label><input id="customer" placeholder="Customer name" required></div>
+   <div class="field"><label>Phone number *</label><input id="phone" placeholder="0123456789" required></div>
+   <div class="field full"><label>Shipping address *</label><textarea id="address" placeholder="Full delivery address" required></textarea></div>
+   <input id="endpoint" type="hidden" value="http://localhost:3000/api/orders">
+  </div>
+  <div class="modal-total"><span>Order total</span><span id="checkout-total">RM 0.00</span></div>
+  <button class="place-order" id="place-order">Place Order</button>
+ </div>
+</div>
+
+<div class="message-overlay" id="message-overlay" aria-hidden="true"><div class="message-dialog" id="message-dialog" role="alertdialog" aria-modal="true" aria-labelledby="message-title" aria-describedby="message-text"><div class="message-icon" id="message-icon" aria-hidden="true">✓</div><h3 id="message-title"></h3><p id="message-text"></p><button type="button" id="close-message">Continue</button></div></div>
+
+<script>
+const API_BOOKS = 'api/books.php';
+let books = [];
+let cart = new Map();
+const money = n => 'RM ' + Number(n).toFixed(2);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showMessage(title,message,type='success'){
+ const overlay=document.getElementById('message-overlay');
+ document.getElementById('message-title').textContent=title;
+ document.getElementById('message-text').textContent=message;
+ document.getElementById('message-icon').textContent=type==='success'?'✓':'!';
+ document.getElementById('message-dialog').classList.toggle('error',type==='error');
+ overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');
+ document.getElementById('close-message').focus();
+}
+function closeMessage(){const overlay=document.getElementById('message-overlay');overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');}
+document.getElementById('close-message').addEventListener('click',closeMessage);
+document.getElementById('message-overlay').addEventListener('click',event=>{if(event.target.id==='message-overlay')closeMessage();});
+
+async function loadBooks(){
+ const grid=document.getElementById('products');
+ grid.innerHTML='<div class="loading">Loading books from database...</div>';
+ try{
+  const params=new URLSearchParams();
+  const q=document.getElementById('search-input').value.trim();
+  if(q) params.set('q',q);
+  params.set('sort',document.getElementById('sort').value);
+  const response=await fetch(`${API_BOOKS}?${params.toString()}`);
+  const data=await response.json();
+  if(!response.ok || !data.success) throw new Error(data.message || 'Could not load products');
+  books=data.books || [];
+  // Refresh cart product details using the latest database response.
+  cart.forEach((item,id)=>{const latest=books.find(b=>b.id===id);if(latest)item.book=latest;});
+  renderBooks();renderCart();
+ }catch(error){
+  grid.innerHTML=`<div class="empty">Could not load books.<br><br>${esc(error.message)}<br><br>Check that Apache and MySQL are running and that the database settings are correct.</div>`;
+  document.getElementById('result-count').textContent='Connection error';
+ }
+}
+function renderBooks(){
+ const grid=document.getElementById('products');
+ document.getElementById('result-count').textContent=`${books.length} products`;
+ if(!books.length){grid.innerHTML='<div class="empty">No books found.</div>';return;}
+ grid.innerHTML=books.map(b=>{
+  const photo=b.photo_url ? `<img src="${esc(b.photo_url)}" alt="${esc(b.title)}" onerror="this.parentElement.innerHTML='<div class=&quot;no-photo&quot;>📚</div>'">` : '<div class="no-photo">📚</div>';
+  const stock=Number(b.stock);
+  return `<article class="product">
+   <div class="photo">${photo}</div>
+   <div class="product-info">
+    <div class="product-title">${esc(b.title)}</div>
+    <div class="author">by ${esc(b.author)}</div>
+    <div class="price-row"><span class="price">${money(b.price)}</span><span class="stock">${stock>0?`Stock: ${stock}`:'Out of stock'}</span></div>
+    <!-- Key change 1: add single quotes here to preserve the ISBN string -->
+    <button class="add" data-book-id="${esc(b.id)}" ${stock<1?'disabled':''}>${stock<1?'Out of Stock':'Add to Cart'}</button>
+   </div>
+  </article>`;
+ }).join('');
+ grid.querySelectorAll('.add[data-book-id]').forEach(button=>button.addEventListener('click',()=>addToCart(button.dataset.bookId)));
+}
+function addToCart(id){
+ const b=books.find(x=>x.id===id);if(!b)return;
+ const current=cart.get(id)?.qty||0;
+ if(current>=Number(b.stock)){showMessage('Stock limit reached','You have reached the available stock quantity.','error');return;}
+ cart.set(id,{book:b,qty:current+1});renderCart();
+}
+function changeCart(id,delta){
+ const item=cart.get(id);if(!item)return;
+ const next=item.qty+delta;
+ if(next<=0)cart.delete(id);
+ else if(next<=Number(item.book.stock))item.qty=next;
+ else showMessage('Stock limit reached','Not enough stock is available for that quantity.','error');
+ renderCart();
+}
+function cartTotals(){
+ let count=0,total=0;
+ cart.forEach(({book,qty})=>{count+=qty;total+=Number(book.price)*qty;});
+ return {count,total};
+}
+function renderCart(){
+ const box=document.getElementById('cart-items');
+ const {count,total}=cartTotals();
+ document.getElementById('cart-count').textContent=count;
+ document.getElementById('cart-total').textContent=money(total);
+ document.getElementById('checkout-total').textContent=money(total);
+ if(!cart.size){box.innerHTML='<div class="empty">Your cart is empty.</div>';return;}
+ box.innerHTML=[...cart.entries()].map(([id,item])=>`<div class="cart-line">
+  <div><strong>${esc(item.book.title)}</strong><small>${money(item.book.price)} each</small></div>
+  <!-- Key change 2: add single quotes here to preserve the ISBN string -->
+  <div class="qty"><button data-cart-id="${esc(id)}" data-delta="-1">−</button><span>${item.qty}</span><button data-cart-id="${esc(id)}" data-delta="1">+</button></div>
+ </div>`).join('');
+ box.querySelectorAll('button[data-cart-id]').forEach(button=>button.addEventListener('click',()=>changeCart(button.dataset.cartId,Number(button.dataset.delta))));
+}
+function showCart(show){document.getElementById('drawer').classList.toggle('open',show);document.getElementById('overlay').classList.toggle('show',show);}
+function showCheckout(show){document.getElementById('checkout-modal').classList.toggle('show',show);}
+document.getElementById('open-cart').onclick=()=>showCart(true);
+document.getElementById('close-cart').onclick=()=>showCart(false);
+document.getElementById('overlay').onclick=()=>showCart(false);
+document.getElementById('go-checkout').onclick=()=>{
+ if(!cart.size){showMessage('Your cart is empty','Please add at least one book before checkout.','error');return;}
+ showCart(false);showCheckout(true);
+};
+document.getElementById('close-checkout').onclick=()=>showCheckout(false);
+document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();loadBooks();});
+document.getElementById('sort').addEventListener('change',loadBooks);
+document.getElementById('place-order').addEventListener('click',async()=>{
+ const customer=document.getElementById('customer').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const address=document.getElementById('address').value.trim();
+ const endpoint=document.getElementById('endpoint').value.trim();
+ const selected=[...cart.values()];
+ const btn=document.getElementById('place-order');
+ if(!customer||!phone||!address){showMessage('Complete your details','Please enter your name, phone number and shipping address.','error');return;}
+ if(!selected.length){showMessage('Your cart is empty','Please add at least one book before checkout.','error');return;}
+ let url;try{url=new URL(endpoint);}catch(e){showMessage('Order not placed','We could not process your order. Please try again.','error');return;}
+ const total=selected.reduce((sum,x)=>sum+Number(x.book.price)*x.qty,0);
+ const orderRef='SH-BOOKHUB-'+Date.now();
+ const payload={
+  event_type:'ORDER_CREATED',platform:'Shopee',external_order_ref:orderRef,
+  customer_name:customer,phone,address,currency:'MYR',
+  total_amount:Number(total.toFixed(2)),
+  items:selected.map(x=>({book_id:x.book.id,isbn:String(x.book.id),product_name:x.book.title,author:x.book.author,quantity:x.qty,unit_price:Number(x.book.price)})),
+  created_at:new Date().toISOString()
+ };
+ btn.disabled=true;btn.textContent='Processing...';
+ try{
+  const response=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error(`HTTP ${response.status}`);
+  cart.clear();renderCart();
+  showCheckout(false);showMessage('Order placed','Thank you for shopping with us. Your order has been received.');
+ }catch(error){console.error('Shopee order submission failed:',error);showMessage('Order not placed','We could not place your order. Please try again shortly.','error');}
+ finally{btn.disabled=false;btn.textContent='Place Order';}
+});
+loadBooks();
+</script>
+</body>
+</html>
+
