@@ -8,8 +8,6 @@ BookHub OS reads the existing MySQL `bookhub` database directly. It does not cre
 2. Start Apache and MySQL in XAMPP.
 3. Set up the database in phpMyAdmin:
    - **Fresh setup:** Import `bookhub.sql` to initialize the database.
-   - **Existing database:** Run the one-time migration at `migrations/20261212_add_book_active_status.sql`. Existing books remain active after migration.
-   - *Note:* Do not import `schema.sql` over a populated database. It contains no `INSERT` statements and is only a no-seed reference for provisioning a new, empty `bookhub` database.
 4. Confirm `config/db.php` points to the existing `bookhub` database and has the correct database credentials.
 5. Open `http://localhost/bookhub-os/` and sign in with an account that already exists in `bookhub.users` (e.g., Username: `Admin`, Password: `Admin@123`).
 6. Download Mockoon to test the API function and import `shopee.json` and `lazada.json` from the `API` folder into Mockoon.
@@ -38,4 +36,4 @@ The hub can update its own order status and return stock on cancellation. It doe
 - Channel API keys are stored as password hashes. Existing plaintext keys are accepted for one successful webhook, then upgraded to a hash. Re-enter the original key in Mockoon if a key is rotated.
 - Do not expose API keys in screenshots or commit them to source control.
 - Settings test requests are limited to local Mockoon addresses on ports 3000–3999.
-- `schema.sql` is a reference only. No database migration or data insertion is performed by these code changes.
+
