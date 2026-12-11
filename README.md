@@ -6,27 +6,18 @@ BookHub OS reads the existing MySQL `bookhub` database directly. It does not cre
 
 1. Keep the existing project in `C:\xampp2\htdocs\bookhub-os`.
 2. Start Apache and MySQL in XAMPP.
-<<<<<<< HEAD
-3. Import bookhub.sql into phpMyAdmin to get the database.
+3. Set up the database in phpMyAdmin:
+   - **Fresh setup:** Import `bookhub.sql` to initialize the database.
+   - **Existing database:** Run the one-time migration at `migrations/20261212_add_book_active_status.sql`. Existing books remain active after migration.
+   - *Note:* Do not import `schema.sql` over a populated database. It contains no `INSERT` statements and is only a no-seed reference for provisioning a new, empty `bookhub` database.
 4. Confirm `config/db.php` points to the existing `bookhub` database and has the correct database credentials.
-5. Open `http://localhost/bookhub-os/` and sign in with an account that already exists in `bookhub.users`.
-Example 
-Username : Admin
-Password : Admin@123
-6. Download Mockoon to test the API function and import the shopee.json,lazada.json in the API folder into Mockoon.
-=======
-3. Confirm `config/db.php` points to the existing `bookhub` database and has the correct database credentials.
-4. For an existing database, run the one-time migration at migrations/20261212_add_book_active_status.sql in phpMyAdmin. Existing books remain active after migration.
-5. Open `http://localhost/bookhub-os/` and sign in with an account that already exists in `bookhub.users`.
-
-Do not import `schema.sql` over the populated database. It is only a no-seed reference for provisioning a new, empty `bookhub` database. It contains no `INSERT` statements.
->>>>>>> 56ed81c7c7e000e5484ea8707cafdf9def1439e6
+5. Open `http://localhost/bookhub-os/` and sign in with an account that already exists in `bookhub.users` (e.g., Username: `Admin`, Password: `Admin@123`).
+6. Download Mockoon to test the API function and import `shopee.json` and `lazada.json` from the `API` folder into Mockoon.
 
 ## Roles and data
 
 - Admin and owner accounts can edit book details and archive or restore books. ISBN values cannot be changed because order and stock history reference them.
 - Dropped books are archived instead of physically deleted. Their history remains in the database, while archived books are hidden from simulator catalogues and rejected in new orders.
-
 - Staff can use the live inventory, stock movement, order, and conflict records.
 - Admin/owner accounts can also access reports and channel settings.
 - The book catalogue, dashboards, order queue, reports, and stock history are read from MySQL. Empty tables display empty states; the app does not invent placeholder records.
@@ -46,9 +37,5 @@ The hub can update its own order status and return stock on cancellation. It doe
 
 - Channel API keys are stored as password hashes. Existing plaintext keys are accepted for one successful webhook, then upgraded to a hash. Re-enter the original key in Mockoon if a key is rotated.
 - Do not expose API keys in screenshots or commit them to source control.
-<<<<<<< HEAD
-- Settings test requests are limited to local Mockoon addresses on ports 3000–3999.
-=======
 - Settings test requests are limited to local Mockoon addresses on ports 3000–3999.
 - `schema.sql` is a reference only. No database migration or data insertion is performed by these code changes.
->>>>>>> 56ed81c7c7e000e5484ea8707cafdf9def1439e6
